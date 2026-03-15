@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+    <head>
+        <style>
+            body {
+                font-family: sans-serif;
+                width: 320px;
+                padding: 10px;
+            }
+            .format {
+                margin-bottom: 12px;
+            }
+            textarea {
+                width: 100%;
+                height: 40px;
+                resize: none;
+            }
+            button {
+                margin-top: 4px;
+                width: 100%;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="format">
+            <label><strong>TiddlyWiki</strong></label>
+            <textarea id="tiddlywiki" readonly></textarea>
+            <button id="copy-tw">Copy TiddlyWiki</button>
+        </div>
+
+        <div class="format">
+            <label><strong>Markdown</strong></label>
+            <textarea id="markdown" readonly></textarea>
+            <button id="copy-md">Copy Markdown</button>
+        </div>
+
+        <div class="format">
+            <label><strong>Org Mode</strong></label>
+            <textarea id="orgmode" readonly></textarea>
+            <button id="copy-org">Copy Org Mode</button>
+        </div>
+
+        <div class="format">
+            <label><strong>HTML Anchor</strong></label>
+            <textarea id="html" readonly></textarea>
+            <button id="copy-html">Copy HTML</button>
+        </div>
+
+        <script src="popup.js"></script>
+    </body>
+</html>
