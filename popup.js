@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const url = tab.url;
 
   const formats = {
-    tw: `[[${title}|${url}]]`,
+    tw: `[[${title.replaceAll("|", "-")}|${url}]]`,
     md: `[${title}](${url})`,
     org: `[[${url}][${title}]]`,
     html: `<a href="${url}">${title}</a>`,

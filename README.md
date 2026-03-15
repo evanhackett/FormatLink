@@ -14,3 +14,7 @@ List of link formats supported:
 * Org
 * TiddlyWiki
 * HTML anchor tag
+
+### notes
+
+TiddlyWiki button will replace any pipe characters in the title with hypens. This is because the TiddlyWiki link format relies on the pipe character as a separator, and so the link will break if the title has a pipe in it. FormatLink will take a title like "foo | bar" and turn it into `[[foo - bar|<url>]]`.
