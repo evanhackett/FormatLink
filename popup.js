@@ -1,45 +1,48 @@
 document.addEventListener("DOMContentLoaded", async () => {
-  try {
-    let [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const status = document.getElementById("status");
 
-    if (!tab || !tab.url.startsWith("http")) {
-      const message = "Cannot generate link on this page.";
-      ["tiddlywiki", "markdown", "orgmode", "html"].forEach((id) => {
-        document.getElementById(id).value = message;
-        document.getElementById("copy-" + id.slice(0, 2)).disabled = true;
-      });
-      return;
-    }
+  let [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
-    const title = tab.title;
-    const url = tab.url;
-
-    const formats = {
-      tiddlywiki: `[[${title}|${url}]]`,
-      markdown: `[${title}](${url})`,
-      orgmode: `[[${url}][${title}]]`,
-      html: `<a href="${url}">${title}</a>`,
-    };
-
-    // Set textarea values
-    for (const key in formats) {
-      document.getElementById(key).value = formats[key];
-    }
-
-    // Attach copy buttons
-    document.getElementById("copy-tw").addEventListener("click", () => {
-      navigator.clipboard.writeText(formats.tiddlywiki);
-    });
-    document.getElementById("copy-md").addEventListener("click", () => {
-      navigator.clipboard.writeText(formats.markdown);
-    });
-    document.getElementById("copy-org").addEventListener("click", () => {
-      navigator.clipboard.writeText(formats.orgmode);
-    });
-    document.getElementById("copy-html").addEventListener("click", () => {
-      navigator.clipboard.writeText(formats.html);
-    });
-  } catch (e) {
-    console.error(e);
+  if (!tab || !tab.url.startsWith("http")) {
+    status.textContent = "Page not supported";
+    return;
   }
+
+  const title = tab.title;
+  const url = tab.url;
+
+  const formats = {
+    tw: `[[${title}|${url}]]`,
+    md: `[${title}](${url})`,
+    org: `[[${url}][${title}]]`,
+    html: `<a href="${url}">${title}</a>`,
+  };
+
+  function flashButton(button) {
+    const original = button.style.backgroundColor;
+    button.style.backgroundColor = "#c8e6c9"; // light green flash
+    setTimeout(() => {
+      button.style.backgroundColor = original;
+    }, 300);
+  }
+
+  function copyFormat(key, label, button) {
+    navigator.clipboard.writeText(formats[key]);
+    status.textContent = `Copied ${label}`;
+    flashButton(button);
+
+    // Auto-close popup after 0.5s (optional)
+    setTimeout(() => {
+      window.close();
+    }, 500);
+  }
+
+  document.getElementById("tw").onclick = (e) =>
+    copyFormat("tw", "TiddlyWiki", e.target);
+  document.getElementById("md").onclick = (e) =>
+    copyFormat("md", "Markdown", e.target);
+  document.getElementById("org").onclick = (e) =>
+    copyFormat("org", "Org Mode", e.target);
+  document.getElementById("html").onclick = (e) =>
+    copyFormat("html", "HTML", e.target);
 });
